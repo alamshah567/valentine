@@ -1,41 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Be My Valentine 💖</title>
 
 <style>
     body {
         margin: 0;
-        padding: 0;
-        font-family: 'Comic Sans MS', cursive, sans-serif;
-        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        overflow: hidden;
         display: flex;
         justify-content: center;
         align-items: center;
+        height: 100vh;
         text-align: center;
-        overflow: hidden;
     }
 
     .card {
         background: white;
         padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        max-width: 400px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        max-width: 420px;
+        position: relative;
         z-index: 2;
+        animation: fadeIn 1.5s ease;
     }
 
     h1 {
         color: #ff4d6d;
-        font-size: 26px;
+        margin-bottom: 10px;
     }
 
     p {
+        color: #555;
         font-size: 18px;
-        color: #444;
     }
 
     .buttons {
@@ -43,10 +44,10 @@
     }
 
     button {
-        padding: 12px 25px;
-        font-size: 16px;
+        padding: 12px 28px;
         border: none;
         border-radius: 30px;
+        font-size: 16px;
         cursor: pointer;
         margin: 10px;
         transition: 0.3s;
@@ -55,57 +56,73 @@
     .yes {
         background: #ff4d6d;
         color: white;
+        box-shadow: 0 0 15px #ff4d6d88;
     }
 
     .yes:hover {
-        background: #ff1e4d;
         transform: scale(1.1);
+        background: #ff1e4d;
     }
 
     .no {
         background: #ddd;
     }
 
-    .balloon {
+    .love-message {
+        margin-top: 20px;
+        font-size: 22px;
+        color: #ff1e4d;
+        display: none;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 5px #ff4d6d; }
+        to { text-shadow: 0 0 20px #ff1e4d; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .floating {
         position: absolute;
-        bottom: -150px;
-        font-size: 40px;
-        animation: floatUp 6s linear forwards;
+        bottom: -100px;
+        animation: floatUp linear forwards;
+        z-index: 1;
+        text-align: center;
     }
 
     @keyframes floatUp {
-        0% { transform: translateY(0); opacity: 1; }
-        100% { transform: translateY(-110vh); opacity: 0; }
-    }
-
-    .hidden {
-        display: none;
-    }
-
-    .love-message {
-        font-size: 24px;
-        color: #ff1e4d;
-        margin-top: 15px;
+        to {
+            transform: translateY(-110vh);
+            opacity: 0;
+        }
     }
 </style>
 </head>
 
 <body>
 
-<div class="card" id="proposalCard">
+<div class="card">
     <h1>💖 Will You Be My Valentine Forever? 💖</h1>
-    <p>You + Me + Love = Forever 🥰</p>
+    <p>You + Me = A Love Story That Never Ends 🥰</p>
+
     <div class="buttons">
         <button class="yes" onclick="sayYes()">Yes 💘</button>
         <button class="no" onmouseover="moveNo(this)">No 🙈</button>
     </div>
-    <div id="loveMsg" class="love-message hidden">Yayyy! Forever starts now 💍💞</div>
+
+    <div id="loveMsg" class="love-message">
+        Yayyy! Forever starts now 💍💞
+    </div>
 </div>
 
 <script>
 function sayYes() {
-    document.getElementById("loveMsg").classList.remove("hidden");
-    releaseBalloons();
+    document.getElementById("loveMsg").style.display = "block";
+    releaseMagic();
 }
 
 function moveNo(btn) {
@@ -114,19 +131,40 @@ function moveNo(btn) {
     btn.style.left = Math.random() * 80 + "%";
 }
 
-function releaseBalloons() {
-    const emojis = ["🎈","💖","💘","💕","💗","💞"];
-    for (let i = 0; i < 30; i++) {
-        let balloon = document.createElement("div");
-        balloon.className = "balloon";
-        balloon.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
-        balloon.style.left = Math.random() * 100 + "vw";
-        balloon.style.animationDuration = (4 + Math.random() * 3) + "s";
-        document.body.appendChild(balloon);
+function releaseMagic() {
+    const emojis = ["💖","🎈","💘","💕","💗","💞","🌹"];
+    const quotes = [
+        "I love you more than words can say 💕",
+        "You are my today and all of my tomorrows 💫",
+        "Forever isn’t long enough with you 💖",
+        "Every love story is beautiful, but ours is my favorite 💘",
+        "You make my heart smile 😊💓",
+        "With you, every moment is magic ✨",
+        "My heart chose you, always ❤️",
+        "Life is better with you by my side 💑"
+    ];
 
-        setTimeout(() => {
-            balloon.remove();
-        }, 7000);
+    for (let i = 0; i < 30; i++) {
+        let el = document.createElement("div");
+        el.className = "floating";
+        el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (24 + Math.random() * 20) + "px";
+        el.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+    }
+
+    for (let i = 0; i < 10; i++) {
+        let text = document.createElement("div");
+        text.className = "floating";
+        text.innerHTML = quotes[Math.floor(Math.random() * quotes.length)];
+        text.style.left = Math.random() * 90 + "vw";
+        text.style.fontSize = "18px";
+        text.style.maxWidth = "220px";
+        text.style.animationDuration = (5 + Math.random() * 3) + "s";
+        document.body.appendChild(text);
+        setTimeout(() => text.remove(), 8000);
     }
 }
 </script>
