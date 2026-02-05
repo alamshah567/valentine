@@ -6,100 +6,101 @@
 <title>Be My Valentine 💖</title>
 
 <style>
-    body {
-        margin: 0;
-        font-family: 'Segoe UI', sans-serif;
-        background: linear-gradient(135deg, #ff758c, #ff7eb3);
-        overflow: hidden;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        text-align: center;
-    }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
 
-    .card {
-        background: white;
-        padding: 40px;
-        border-radius: 25px;
-        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-        max-width: 420px;
-        position: relative;
-        z-index: 2;
-        animation: fadeIn 1.5s ease;
-    }
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    max-width: 420px;
+    position: relative;
+    z-index: 2;
+}
 
-    h1 {
-        color: #ff4d6d;
-        margin-bottom: 10px;
-    }
+h1 { color: #ff4d6d; }
+p { color: #555; font-size: 18px; }
 
-    p {
-        color: #555;
-        font-size: 18px;
-    }
+.buttons { margin-top: 25px; }
 
-    .buttons {
-        margin-top: 25px;
-    }
+button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
 
-    button {
-        padding: 12px 28px;
-        border: none;
-        border-radius: 30px;
-        font-size: 16px;
-        cursor: pointer;
-        margin: 10px;
-        transition: 0.3s;
-    }
+.yes { background: #ff4d6d; color: white; }
+.yes:hover { transform: scale(1.1); background: #ff1e4d; }
+.no { background: #ddd; }
 
-    .yes {
-        background: #ff4d6d;
-        color: white;
-        box-shadow: 0 0 15px #ff4d6d88;
-    }
+/* Popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 5;
+    transition: 0.4s ease;
+    max-width: 320px;
+}
 
-    .yes:hover {
-        transform: scale(1.1);
-        background: #ff1e4d;
-    }
+.popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
 
-    .no {
-        background: #ddd;
-    }
+.popup h2 {
+    color: #ff1e4d;
+    margin-bottom: 10px;
+}
 
-    .love-message {
-        margin-top: 20px;
-        font-size: 22px;
-        color: #ff1e4d;
-        display: none;
-        animation: glow 1.5s infinite alternate;
-    }
+.popup p {
+    font-size: 18px;
+    color: #444;
+}
 
-    @keyframes glow {
-        from { text-shadow: 0 0 5px #ff4d6d; }
-        to { text-shadow: 0 0 20px #ff1e4d; }
-    }
+.close-btn {
+    margin-top: 15px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: scale(0.8); }
-        to { opacity: 1; transform: scale(1); }
-    }
+/* Floating animation */
+.floating {
+    position: absolute;
+    bottom: -100px;
+    animation: floatUp linear forwards;
+    z-index: 1;
+}
 
-    .floating {
-        position: absolute;
-        bottom: -100px;
-        animation: floatUp linear forwards;
-        z-index: 1;
-        text-align: center;
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
     }
-
-    @keyframes floatUp {
-        to {
-            transform: translateY(-110vh);
-            opacity: 0;
-        }
-    }
+}
 </style>
 </head>
 
@@ -113,16 +114,27 @@
         <button class="yes" onclick="sayYes()">Yes 💘</button>
         <button class="no" onmouseover="moveNo(this)">No 🙈</button>
     </div>
+</div>
 
-    <div id="loveMsg" class="love-message">
-        Yayyy! Forever starts now 💍💞
-    </div>
+<!-- Romantic Popup -->
+<div id="lovePopup" class="popup">
+    <h2>💞 You Said YES! 💞</h2>
+    <p>
+        From this moment on, my heart is yours forever ❤️<br>
+        Every day with you is my favorite day 💖<br>
+        I love you endlessly 💫
+    </p>
+    <button class="close-btn" onclick="closePopup()">Aww 💘</button>
 </div>
 
 <script>
 function sayYes() {
-    document.getElementById("loveMsg").style.display = "block";
+    document.getElementById("lovePopup").classList.add("show");
     releaseMagic();
+}
+
+function closePopup() {
+    document.getElementById("lovePopup").classList.remove("show");
 }
 
 function moveNo(btn) {
@@ -133,16 +145,6 @@ function moveNo(btn) {
 
 function releaseMagic() {
     const emojis = ["💖","🎈","💘","💕","💗","💞","🌹"];
-    const quotes = [
-        "I love you more than words can say 💕",
-        "You are my today and all of my tomorrows 💫",
-        "Forever isn’t long enough with you 💖",
-        "Every love story is beautiful, but ours is my favorite 💘",
-        "You make my heart smile 😊💓",
-        "With you, every moment is magic ✨",
-        "My heart chose you, always ❤️",
-        "Life is better with you by my side 💑"
-    ];
 
     for (let i = 0; i < 30; i++) {
         let el = document.createElement("div");
@@ -153,18 +155,6 @@ function releaseMagic() {
         el.style.animationDuration = (4 + Math.random() * 3) + "s";
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 7000);
-    }
-
-    for (let i = 0; i < 10; i++) {
-        let text = document.createElement("div");
-        text.className = "floating";
-        text.innerHTML = quotes[Math.floor(Math.random() * quotes.length)];
-        text.style.left = Math.random() * 90 + "vw";
-        text.style.fontSize = "18px";
-        text.style.maxWidth = "220px";
-        text.style.animationDuration = (5 + Math.random() * 3) + "s";
-        document.body.appendChild(text);
-        setTimeout(() => text.remove(), 8000);
     }
 }
 </script>
